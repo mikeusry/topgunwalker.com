@@ -3,16 +3,20 @@
 // NOT LIVE YET: noindex, and intentionally not linked from the nav, footer,
 // sitemap, or any page until Mike approves the copy. Content lives in
 // src/data/hitting-quiz.json (12 modules, 92 sourced Q&As).
+// Quiz mode, memory and scoring: src/scripts/hitting-quiz.ts + src/lib/hitting-quiz.ts.
+// Attempts POST to /api/hitting-quiz-attempt; coaches read them at /admin/hitting-quiz/.
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import quiz from '../data/hitting-quiz.json';
+import { PASS_PCT } from '../lib/hitting-quiz';
 
 type Source = { title: string; site: string; href: string };
 const sources = quiz.sources as Record<string, Source>;
 const totalQs = quiz.modules.reduce((n, m) => n + m.qs.length, 0);
 const srcKeys = (s: string) => s.split(',').map((k) => k.trim()).filter(Boolean);
 const toc = [
+  { label: 'Your progress', id: 'progress' },
   { label: 'How to use', id: 'how' },
   ...quiz.modules.map((m) => ({ label: m.title, id: m.id })),
   { label: 'Where coaches disagree', id: 'debates' },
@@ -49,6 +53,15 @@ const toc = [
         </ol>
       </nav>
 
+      <section id="progress" class="mb-12 scroll-mt-24" aria-live="polite">
+        <div data-dashboard>
+          <div class="rounded-2xl bg-tg-navy text-white p-6">
+            <p class="text-xs font-semibold uppercase tracking-wide text-tg-orange">Your Hitting IQ</p>
+            <p class="mt-1 text-white/80">Turn on JavaScript to take the quizzes and track your badges. Study mode below works without it.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="how" class="mb-12 scroll-mt-24">
         <h2 class="text-2xl md:text-3xl font-bold text-tg-navy mb-3">How to use</h2>
         <div class="flex flex-wrap items-center gap-4 mb-4">
@@ -58,13 +71,21 @@ const toc = [
         <p class="text-tg-ink">
           Turn answers off to quiz yourself, then turn them on to check. Each question also has its own Show/Hide answer button. Lvl: Int is intermediate, Adv is advanced. Src points to the source cards in each module and in All sources.
         </p>
+        <p class="text-tg-ink mt-3">
+          Ready to be graded? Hit <strong>Take the quiz</strong> on any module. Enter your first name and last initial, answer every question, then submit to see the answers. Multiple choice and true/false grade themselves; for the open questions you mark yourself Got it or Missed it. Score {PASS_PCT}% or better to earn that module's badge. Your coaches see your scores.
+        </p>
       </section>
 
       {quiz.modules.map((m) => (
         <section id={m.id} class="mb-14 scroll-mt-24">
           <h2 class="text-2xl md:text-3xl font-bold text-tg-navy mb-2">{m.title}</h2>
-          <p class="text-tg-muted mb-5">What this module covers: {m.covers.join('; ')}.</p>
-          <ol class="space-y-4">
+          <p class="text-tg-muted mb-4">What this module covers: {m.covers.join('; ')}.</p>
+          <div class="mb-5 flex flex-wrap items-center gap-3">
+            <button type="button" class="btn-primary" data-start={m.id}>Take the quiz</button>
+            <span class="rounded-full bg-tg-sky px-3 py-1 text-xs font-semibold text-tg-navy" data-mod-chip={m.id}>{m.qs.length} questions</span>
+          </div>
+          <div data-quiz-panel={m.id} hidden></div>
+          <ol class="space-y-4" data-study={m.id}>
             {m.qs.map((q, i) => (
               <li class="rounded-xl border border-tg-line bg-white p-5 shadow-sm" data-q>
                 <div class="flex flex-wrap items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide">
@@ -150,29 +171,12 @@ const toc = [
 </Layout>
 
 <script>
-  const root = document.querySelector('[data-quiz]');
-  if (root) {
-    const all = root.querySelector<HTMLButtonElement>('[data-toggle-all]');
-    const status = root.querySelector('[data-toggle-status]');
-    const setOne = (card: Element, show: boolean) => {
-      card.querySelector('[data-answer]')?.toggleAttribute('hidden', !show);
-      const b = card.querySelector('[data-toggle-one]');
-      if (b) {
-        b.textContent = show ? 'Hide answer' : 'Show answer';
-        b.setAttribute('aria-expanded', String(show));
-      }
-    };
-    root.querySelectorAll('[data-q]').forEach((card) => {
-      card.querySelector('[data-toggle-one]')?.addEventListener('click', () => {
-        setOne(card, !!card.querySelector('[data-answer]')?.hasAttribute('hidden'));
-      });
-    });
-    all?.addEventListener('click', () => {
-      const show = all.getAttribute('aria-pressed') !== 'true';
-      all.setAttribute('aria-pressed', String(show));
-      all.textContent = show ? 'Hide answers' : 'Show answers';
-      if (status) status.textContent = show ? 'Answers are showing.' : 'Answers are hidden.';
-      root.querySelectorAll('[data-q]').forEach((card) => setOne(card, show));
-    });
-  }
+  import '../scripts/hitting-quiz.ts';
 </script>
+
+<style is:global>
+  @keyframes hq-pop { 0% { transform: scale(.96); opacity: 0; } 60% { transform: scale(1.02); opacity: 1; } 100% { transform: scale(1); } }
+  .hq-pop { animation: hq-pop .45s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .hq-pop { animation: none; } }
+  [data-quiz] [hidden] { display: none !important; }
+</style>
