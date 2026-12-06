@@ -97,7 +97,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       val ? `<p><strong>${label}:</strong> ${esc(val)}</p>` : '';
 
     const emailHtml = `
-      <h2>New Tryout Application — Stars National Walker</h2>
+      <h2>New Tryout Application — Top Gun National Walker</h2>
       <h3>Player</h3>
       <p><strong>Name:</strong> ${esc(fullName)}</p>
       ${row('Grad Year', data.gradYear)}
@@ -120,7 +120,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     `;
 
     const emailText =
-      `New Tryout Application — Stars National Walker\n\n` +
+      `New Tryout Application — Top Gun National Walker\n\n` +
       `Player: ${fullName}\n` +
       `Grad Year: ${data.gradYear || ''}\n` +
       `Position: ${data.position || ''}${data.secondaryPosition ? ' / ' + data.secondaryPosition : ''}\n` +
@@ -151,7 +151,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             subject: `Tryout Application: ${fullName}${data.gradYear ? ' (' + data.gradYear + ')' : ''}`,
           },
         ],
-        from: { email: 'mike@southlandorganics.com', name: 'Stars National Walker' },
+        from: { email: 'mike@southlandorganics.com', name: 'Top Gun National Walker' },
         ...(data.email ? { reply_to: { email: data.email, name: data.parentName || fullName } } : {}),
         content: [
           { type: 'text/plain', value: emailText },
