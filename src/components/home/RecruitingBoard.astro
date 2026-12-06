@@ -14,8 +14,15 @@ const group = (pos: string) => {
 };
 const ft = (inches?: number | null) => (inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : null);
 
+const schoolName = (name?: string | null) => (name || '').replace(/\s+University$/, '');
+
 const board = [...players]
-  .sort((a, b) => a.gradYear - b.gradYear || a.lastName.localeCompare(b.lastName))
+  .sort((a, b) => {
+    const ac = a.recruitingStatus === 'committed' ? 0 : 1;
+    const bc = b.recruitingStatus === 'committed' ? 0 : 1;
+    if (ac !== bc) return ac - bc;
+    return a.gradYear - b.gradYear || a.lastName.localeCompare(b.lastName);
+  })
   .map((p) => ({
     ...p,
     slug: generatePlayerSlug(p.firstName, p.lastName),
@@ -24,12 +31,17 @@ const board = [...players]
     videoCount: p.videos?.muxVideos?.length ?? 0,
     visiblePhoto: showPlayerPhoto(p),
     initials: playerInitials(p.firstName, p.lastName),
+    committed: p.recruitingStatus === 'committed',
+    school: schoolName(p.committedTo),
+    logo: p.committedLogoUrl || '',
   }));
+const commits = board.filter((p) => p.committed);
+const rest = board.filter((p) => !p.committed);
 const years = [...new Set(board.map((p) => p.gradYear))].sort();
 const groups = [['P', 'Pitchers'], ['C', 'Catchers'], ['IF', 'Infield'], ['OF', 'Outfield']];
 ---
 
-<section id="board" class="rb bg-tg-navy-deep text-white py-16 md:py-24">
+<section id="roster" class="rb bg-tg-navy-deep text-white py-16 md:py-24">
   <div class="container-narrow">
     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
       <div>
@@ -44,8 +56,35 @@ const groups = [['P', 'Pitchers'], ['C', 'Catchers'], ['IF', 'Infield'], ['OF', 
       </div>
     </div>
 
+    {commits.length > 0 && (
+      <ul class="rb-commits">
+        {commits.map((p) => (
+          <li class="rb-item" data-y={`y${p.gradYear}`} data-g={`g${p.group}`}>
+            <a href={`/players/${p.slug}/`} class="rb-commit group">
+              <div class="rb-commit-photo">
+                {p.visiblePhoto ? (
+                  <img src={p.photoUrl} alt={`${p.firstName} ${p.lastName}`} loading="lazy" />
+                ) : (
+                  <span class="rb-initials">{p.initials}</span>
+                )}
+              </div>
+              <div class="rb-commit-main">
+                <p class="rb-commit-kicker">Committed to</p>
+                <p class="rb-commit-name"><span>{p.firstName}</span>{p.lastName}</p>
+                <p class="rb-commit-pos">{p.position} · {p.gradYear}</p>
+                <p class="rb-commit-school">
+                  {p.logo && <img src={p.logo} alt="" class="rb-commit-logo" />}
+                  {p.school}
+                </p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+
     <ul class="rb-grid">
-      {board.map((p) => (
+      {rest.map((p) => (
         <li class="rb-item" data-y={`y${p.gradYear}`} data-g={`g${p.group}`}>
           <a href={`/players/${p.slug}/`} class="rb-tile group">
             <div class="rb-photo">
@@ -61,7 +100,7 @@ const groups = [['P', 'Pitchers'], ['C', 'Catchers'], ['IF', 'Infield'], ['OF', 
                   {p.videoCount}
                 </span>
               )}
-              {p.recruitingStatus === 'committed' && <span class="rb-committed">Committed</span>}
+              {p.committed && <span class="rb-committed">{p.school}</span>}
             </div>
             <div class="rb-body">
               <p class="rb-first">{p.firstName}</p>
@@ -101,7 +140,41 @@ const groups = [['P', 'Pitchers'], ['C', 'Catchers'], ['IF', 'Infield'], ['OF', 
 </script>
 
 <style>
+  #roster { scroll-margin-top: 88px; }
   .rb { background-image: radial-gradient(ellipse at 100% 0%, rgb(222 94 47 / 0.16), transparent 50%); }
+  .rb-commits { display: grid; gap: 14px; margin-bottom: 18px; }
+  .rb-commits > .rb-item { display: flex; }
+  @media (min-width: 700px) { .rb-commits { grid-template-columns: 1fr 1fr; } }
+  .rb-commits:not(:has(.rb-item:not([hidden]))) { display: none; }
+  .rb-commit {
+    flex: 1; display: grid; grid-template-columns: 112px 1fr; min-height: 156px;
+    background: #fff; color: var(--color-tg-navy); border-radius: 6px; overflow: hidden;
+    border: 2px solid var(--color-tg-orange);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .rb-commit:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .7); }
+  .rb-commit-photo { position: relative; background: var(--color-tg-navy); display: grid; place-items: center; overflow: hidden; }
+  .rb-commit-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .rb-commit-main { padding: 14px 16px; display: flex; flex-direction: column; min-width: 0; }
+  .rb-commit-kicker {
+    font-family: var(--font-heading); font-weight: 600; font-size: 12px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--color-tg-orange);
+  }
+  .rb-commit-name {
+    font-family: var(--font-heading); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(26px, 3vw, 34px); line-height: .95; margin-top: 2px;
+  }
+  .rb-commit-name span {
+    display: block; font-size: 13px; letter-spacing: .06em; font-weight: 600;
+    color: rgb(20 32 74 / .55); margin-bottom: 2px;
+  }
+  .rb-commit-pos { font-size: 13px; font-weight: 600; margin-top: 6px; color: rgb(20 32 74 / .75); }
+  .rb-commit-school {
+    margin-top: auto; padding-top: 10px; display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-heading); font-weight: 700; text-transform: uppercase;
+    font-size: 26px; line-height: 1;
+  }
+  .rb-commit-logo { width: 40px; height: 40px; object-fit: contain; flex: none; }
   .rb-h2 { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: clamp(36px, 5vw, 56px); line-height: .95; margin-top: 8px; }
   .rb-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .rb-sep { width: 1px; height: 22px; background: rgb(255 255 255 / .2); margin: 0 4px; }
