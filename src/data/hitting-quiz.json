@@ -1,0 +1,985 @@
+{
+  "sources": {
+    "S1": {
+      "title": "Hitting by Count: Approach for Every Situation",
+      "site": "Dugout Edge",
+      "href": "https://www.dugoutedge.com/coaching-handbook/hitting/hitting-counts"
+    },
+    "S2": {
+      "title": "A Softball Hitter's Guide to Staying Back on the Changeup",
+      "site": "JZ Sports",
+      "href": "https://jzsportsco.com/blogs/resources/the-fastpitch-killer-a-softball-hitters-guide-to-staying-back-on-the-changeup"
+    },
+    "S3": {
+      "title": "Moving Runners: Situational Hitting",
+      "site": "Dugout Edge",
+      "href": "https://www.dugoutedge.com/coaching-handbook/hitting/moving-runners"
+    },
+    "S4": {
+      "title": "How to Do a Hit-and-Run in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/hit-run-softball/"
+    },
+    "S5": {
+      "title": "How to Run the Squeeze Play in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/run-squeeze-play-softball/"
+    },
+    "S6": {
+      "title": "How to Sacrifice Bunt in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/sacrifice-bunt-softball/"
+    },
+    "S7": {
+      "title": "NFHS 2020-21 Softball Batting Rules (summary PDF)",
+      "site": "NFHS",
+      "href": "https://img1.wsimg.com/blobby/go/57234ceb-6cc9-49de-8852-1ea31b639b43/downloads/NFHS%202020-2021%20Batting.pdf?ver=1727092566558"
+    },
+    "S8": {
+      "title": "What Is a Slap Hitter in Softball?",
+      "site": "All About Fastpitch",
+      "href": "https://www.allaboutfastpitch.com/what-is-a-slap-hitter-in-softball/"
+    },
+    "S9": {
+      "title": "Two-Strike Hitting: Protecting the Plate",
+      "site": "Dugout Edge",
+      "href": "https://www.dugoutedge.com/coaching-handbook/hitting/two-strike-approach"
+    },
+    "S10": {
+      "title": "Two-Strike Approach for Youth Hitters",
+      "site": "Marietta Baseball Academy",
+      "href": "https://mbaseballacademy.com/two-strike-approach-youth-hitters/"
+    },
+    "S11": {
+      "title": "What's the Best Two Strike Approach?",
+      "site": "Seams Up (Coachly)",
+      "href": "https://seamsup.com/blog/what-s-the-best-two-strike-approach-for-baseball-and-softball-hitters"
+    },
+    "S12": {
+      "title": "5 Drills for Hitting the Outside Pitch",
+      "site": "Strike Zone Academy",
+      "href": "https://strikezoneacademy.com/5-drills-for-hitting-the-outside-pitch-4/"
+    },
+    "S13": {
+      "title": "How to Hit an Outside Pitch in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/hit-inside-pitch-softball/"
+    },
+    "S14": {
+      "title": "5 Tips: Hitting the Inside Pitch",
+      "site": "RIP-IT Sports",
+      "href": "https://www.ripit.com/blogs/news/5-tips-how-to-hit-an-inside-pitch-in-softball"
+    },
+    "S15": {
+      "title": "Fundamentals of Hitting the Rise Ball",
+      "site": "Building Rome Series",
+      "href": "https://www.buildingromeseries.com/hitting-the-rise-ball/"
+    },
+    "S16": {
+      "title": "How to Hit a Rise Ball in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/hit-rise-ball-softball/"
+    },
+    "S17": {
+      "title": "How To Hit The Riseball In Softball (video)",
+      "site": "Antonelli / YouTube",
+      "href": "https://www.youtube.com/watch?v=W_mCGfK6PTs"
+    },
+    "S18": {
+      "title": "How to Hit a Drop Ball in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/hit-drop-ball-softball/"
+    },
+    "S19": {
+      "title": "Posting Up Properly Is Key to a Dynamic Drop Ball",
+      "site": "Life in the Fastpitch Lane (Ken Krause)",
+      "href": "https://fastpitchlane.softballsuccess.com/2023/03/17/posting-up-properly-is-key-to-a-dynamic-drop-ball/"
+    },
+    "S20": {
+      "title": "Softball Pitch Movement Explained",
+      "site": "Fastpitch Flex",
+      "href": "https://www.fastpitchflex.com/p/softball-pitch-movement-explained-rise-ball-drop-ball-curveball-screwball-and-changeup"
+    },
+    "S21": {
+      "title": "Using the Curve and Screw Effectively",
+      "site": "Life in the Fastpitch Lane (Ken Krause)",
+      "href": "https://fastpitchlane.softballsuccess.com/2009/12/21/using-the-curve-and-screw-effectively/"
+    },
+    "S22": {
+      "title": "Disrupting Hitters with the Screwball and Backdoor Curve",
+      "site": "Strike Zone Academy",
+      "href": "https://strikezoneacademy.com/disrupting-hitters-with-the-screwball-and-backdoor-curve/"
+    },
+    "S23": {
+      "title": "How to Recognize Softball Pitch Types",
+      "site": "Applied Vision Softball",
+      "href": "https://appliedvisionsoftball.com/how-to-recognize-softball-pitch-types-by-watching-rotation-release-point-and-grip/"
+    },
+    "S24": {
+      "title": "Reading Pitchers: Pattern Recognition for Hitters",
+      "site": "Dugout Edge",
+      "href": "https://www.dugoutedge.com/coaching-handbook/hitting/reading-pitchers"
+    },
+    "S25": {
+      "title": "How to Utilize the On-Deck Circle in Softball",
+      "site": "Sportmentary",
+      "href": "https://sportmentary.com/softball/softball-basics/utilize-on-deck-circle-softball/"
+    },
+    "S26": {
+      "title": "Softball to Baseball Pitch Speed Calculator",
+      "site": "Dugout Edge",
+      "href": "https://www.dugoutedge.com/softball-to-baseball-pitch-speed-calculator"
+    },
+    "S27": {
+      "title": "How to Coach Process Over Outcome (And Why It Ends Slumps)",
+      "site": "Brian Cain",
+      "href": "https://briancain.com/blog/how-to-coach-process-over-outcome-and-why-it-ends-slumps-pillar-5.html"
+    },
+    "S28": {
+      "title": "Hallie Wilson: The Cold Reality of a Slump",
+      "site": "FloSoftball",
+      "href": "https://www.flosoftball.com/articles/6092449-hallie-wilson-the-cold-reality-of-a-slump"
+    },
+    "S29": {
+      "title": "Common Myth: Squish the Bug",
+      "site": "ONE Softball",
+      "href": "https://www.onesoftball.com/common-myths-squish-bug/"
+    },
+    "S30": {
+      "title": "Time to Put Away the Squishy Bugs and Weight Back",
+      "site": "Life in the Fastpitch Lane (Ken Krause)",
+      "href": "https://fastpitchlane.softballsuccess.com/2008/03/09/time-to-put-away-the-squishy-bugs-and-weight-back/"
+    }
+  },
+  "modules": [
+    {
+      "id": "m1",
+      "title": "1. Count leverage and the at-bat plan",
+      "covers": [
+        "Hitter's, pitcher's and neutral counts",
+        "What to look for 0-0, 2-0, 3-0, 3-1, 0-2",
+        "Planning by at-bat number against the same pitcher"
+      ],
+      "src": [
+        "S1",
+        "S2",
+        "S24"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: Which set is all hitter's counts? A) 0-1, 1-2  B) 1-0, 2-0, 2-1, 3-1  C) 1-1, 2-2",
+          "a": "B. The pitcher needs a strike, so you can be selective and look for your pitch.",
+          "src": "S1"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: It's 2-0. What is your plan?",
+          "a": "Look for a fastball in one specific zone and be very selective; let marginal pitches and breaking balls go unless perfect.",
+          "src": "S1"
+        },
+        {
+          "lvl": "Int",
+          "q": "Scenario: 3-0, no green light from the coach. Swing or take?",
+          "a": "Take. Even if it's a strike you're still ahead 3-1. Note: some coaches give most hitters the green light on 3-0.",
+          "src": "S1"
+        },
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: The most common 0-2 mistake is A) taking a strike  B) chasing a waste pitch in the dirt  C) fouling one off",
+          "a": "B. On 0-2 the pitcher is often trying to get a chase; protect the plate but don't chase garbage.",
+          "src": "S1"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Why is taking a 3-1 fastball down the middle called a mistake?",
+          "a": "3-1 is often the best pitch you'll see because the pitcher can't afford 3-2; watching it hands the pitcher life.",
+          "src": "S1"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Name the two first-pitch philosophies and when each fits.",
+          "a": "Hunt the first pitch (fastball in your zone) or take it to see release and stuff. Hunt it if it's there; be more patient if the pitcher nibbles.",
+          "src": "S1"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Multiple choice: A softball-specific source says the #1 time for a get-me-over changeup is A) 0-2  B) hitter's counts like 2-0 and 3-1  C) never early",
+          "a": "B. JZ Sports says hitter's counts are prime changeup counts, while the general count guide expects a fastball there. Against a pitcher with a good change, don't sit only on fastball.",
+          "src": "S2, S1"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Scenario: First at-bat against a pitcher you have never seen. What is the job?",
+          "a": "Gather information (what she throws, how she attacks you, her sequence) without giving the at-bat away; hit a good pitch if you get it. Next at-bat, look for the pattern to repeat.",
+          "src": "S24"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "2. Runners, outs and RBI situations",
+      "covers": [
+        "Runner on 3rd with fewer than 2 outs, infield in vs back",
+        "Runner on 2nd with nobody out",
+        "Sac fly, productive outs, why no squeeze with 2 outs"
+      ],
+      "src": [
+        "S3",
+        "S5",
+        "S6"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Scenario: Runner on 3rd, 1 out, infield back. What is the defense conceding and what's your job?",
+          "a": "They concede the run on a ground ball. Put the ball in play: a grounder, fly or error can score her. A strikeout is the one result that can't.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: Runner on 3rd, fewer than 2 outs, before two strikes you should A) take until you get a strike  B) look for a pitch you can drive  C) bunt",
+          "a": "B. Before two strikes look for a pitch to drive; with two strikes just make contact.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: What is a productive out?",
+          "a": "An out that improves the team's situation, such as a ground ball to the right side that moves a runner or a fly ball that scores one.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Int",
+          "q": "Scenario: Runner on 2nd, 0 outs, you're hitting right-handed. Where do you want the ball?",
+          "a": "On the ground to the right side (2B or 1B) so the runner reaches third. To SS or 3B she usually holds. Look for the outer half and let it get deep.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Same runner on 2nd, but a left-handed hitter. What changes?",
+          "a": "Nothing fancy: pull it. A ground ball to 2B or 1B is the lefty's natural swing.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: On a sac fly, what matters more: which field or how deep? What else matters?",
+          "a": "Depth. A deep fly to any field is a long throw. The outfielder's arm also matters; a shallow fly to a strong arm usually won't score her.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Scenario: Runner on 2nd, nobody out, tied late. Coach calls a bunt. Which side and why?",
+          "a": "Toward third, so the third baseman must field it and nobody is covering third. The other view: some coaches let a good hitter swing away.",
+          "src": "S3, S6"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Multiple choice: Why is a squeeze usually not called with 2 outs? A) it's illegal  B) if the batter is thrown out at first for the 3rd out, the run doesn't count  C) runners can't leave early",
+          "a": "B.",
+          "src": "S5"
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "title": "3. The two-strike approach",
+      "covers": [
+        "Physical adjustments: closer, choke, shorter stride, wider",
+        "How far to expand the zone",
+        "Two-strike rules in fastpitch (NFHS)",
+        "Where coaches disagree"
+      ],
+      "src": [
+        "S9",
+        "S10",
+        "S11",
+        "S7"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Short answer: Name three physical adjustments many coaches teach with two strikes.",
+          "a": "Move 2-3 inches closer, choke up 1-2 inches, shorten the stride; some also widen the stance a few inches.",
+          "src": "S9, S10"
+        },
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: Two strikes, a pitch just off the plate. A) take  B) protect it  C) step out",
+          "a": "B. If it could be called a strike, protect it. A pitch way off the plate is still a take.",
+          "src": "S9"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: You get a tough two-strike pitch you can't drive. What's the job?",
+          "a": "Foul it off to keep the at-bat alive, see more pitches, tire the pitcher and wait for a mistake.",
+          "src": "S9"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: How far should you expand with two strikes?",
+          "a": "A little, not a lot: about a ball's width off the plate, never a pitch in the dirt or at the eyes.",
+          "src": "S10"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Is 'just make contact' a good two-strike cue?",
+          "a": "One source says no: the swing gets shorter, not softer ('short and strong'). It cites MLB data that hitters cut bat speed only about 1-3 mph with two strikes.",
+          "src": "S10"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Do all coaches agree on choking up and protecting the plate?",
+          "a": "No. Seams Up notes many modern coaches question choking up and widening, and prefer not to expand, because chasing produces weak contact.",
+          "src": "S11"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Multiple choice (NFHS fastpitch): With two strikes, which ends the at-bat? A) a regular foul ball  B) a foul tip caught  C) a foul bunt",
+          "a": "B and C. A foul tip is a strike even on strike three, and a foul bunt on the third strike is an out. A regular foul with two strikes is not a strike.",
+          "src": "S7"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Scenario (NFHS): Strike three is dropped, 1 out, runner on first. Can you run?",
+          "a": "No, you are out. With 2 outs, or with first base empty, you may try to reach first.",
+          "src": "S7"
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "title": "4. Hit-and-run vs run-and-hit",
+      "covers": [
+        "Batter's and runner's jobs",
+        "Where to hit it and why",
+        "When coaches call it or avoid it"
+      ],
+      "src": [
+        "S4",
+        "S3"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: On a true hit-and-run the batter A) swings only at strikes  B) swings at the pitch wherever it is  C) bunts",
+          "a": "B. She swings to protect the runner.",
+          "src": "S4"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Where are you trying to hit the ball?",
+          "a": "On the ground through the hole left by the middle infielder who breaks to cover second: hit it where she was.",
+          "src": "S4, S3"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Why does even a swing and miss help a little?",
+          "a": "A swing makes the catcher handle the pitch, so the runner may still be safe; a take leaves her exposed.",
+          "src": "S3"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What's the difference between a hit-and-run and a run-and-hit?",
+          "a": "Hit-and-run: batter must swing. Run-and-hit: runner goes like a steal and the batter swings only at a good pitch. Terms vary by team.",
+          "src": "S4"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Multiple choice: Which counts suit a hit-and-run? A) 0-2, 1-2  B) 1-0, 2-1  C) 3-0",
+          "a": "B. Counts where a strike is likely.",
+          "src": "S4, S3"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Against what kind of pitcher do coaches often avoid it?",
+          "a": "One with strong rise or drop movement, since those pitches are hard to hit on the ground.",
+          "src": "S4"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What swing-path mistake kills a hit-and-run?",
+          "a": "An uppercut that makes a fly ball or pop-up; stay on top of the ball.",
+          "src": "S4"
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "title": "5. Plate coverage: the outside and inside pitch",
+      "covers": [
+        "Contact points by location",
+        "Stride, chest and hands on the outside pitch",
+        "Hands, hips and contact point on the inside pitch"
+      ],
+      "src": [
+        "S12",
+        "S13",
+        "S14",
+        "S21"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: Contact point on an outside pitch is A) well out in front  B) deeper, roughly off the middle to front of the plate  C) behind the back foot",
+          "a": "B. The farther outside, the deeper you let it travel.",
+          "src": "S13"
+        },
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: Contact point on an inside pitch is A) deep  B) well out in front  C) over the back of the plate",
+          "a": "B. Meet it early; waiting lets it get in on you and you'll likely hook it foul.",
+          "src": "S13, S14"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Should you step toward an outside pitch?",
+          "a": "No. Stride to the same spot every time; pitches break too late to step at them. Never step away from the plate either.",
+          "src": "S12, S13"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Give the two reasons Strike Zone Academy says the outside pitch is hard.",
+          "a": "It's farthest from the eyes, and hitters try to pull everything.",
+          "src": "S12"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Where should the chest face and the swing finish on an outside pitch?",
+          "a": "Chest facing the outside part of the plate, finish toward the opposite field, hands ahead of the barrel (inside-out).",
+          "src": "S12"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: How do you check your plate coverage?",
+          "a": "In your stance, extend the bat over the plate. If the barrel doesn't cover the outside corner, move closer.",
+          "src": "S13"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What happens if you cast your hands on an inside pitch?",
+          "a": "Contact near the handle. Keep the hands tight to the body and rotate the hips quickly.",
+          "src": "S13, S14"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Should you open your front foot early when you expect inside?",
+          "a": "No. Keep the lower half lined up in your normal stance.",
+          "src": "S14"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Scenario: A right-handed pitcher's screwball starts middle and breaks in on a right-handed hitter. Why is it tough?",
+          "a": "She planned to hit middle, so her timing is off; she ends up jammed or hits a long foul down the left-field line.",
+          "src": "S21"
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "title": "6. Hitting the rise ball",
+      "covers": [
+        "Take it or hit it",
+        "Good vs poor rise spin",
+        "Plan against a rise-ball pitcher",
+        "The swing-path debate"
+      ],
+      "src": [
+        "S15",
+        "S16",
+        "S17",
+        "S20"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Short answer: What is often the best way to beat a good rise ball?",
+          "a": "Don't swing. Most effective rise balls start near the zone and finish above it.",
+          "src": "S16"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: What is the 'raise your hands' rule of thumb?",
+          "a": "If you have to raise your hands to reach a pitch, it's probably a ball.",
+          "src": "S16"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Name two setup adjustments some hitters make against a rise ball.",
+          "a": "Start the hands at or near the top of the zone; some move up in the box, which costs reaction time against fastballs.",
+          "src": "S16"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: How do you tell a poor rise from a good one by spin?",
+          "a": "Poor rise: cement-mixer spin with the dot in the middle; it flattens and moves slightly in, so it's hittable. Good rise: the dot is on the side.",
+          "src": "S15"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Building Rome's plan against a pitcher who throws mostly good rise balls, before two strikes?",
+          "a": "Take everything waist-high and above and look low; switch to a 'get on top' swing with two strikes.",
+          "src": "S15"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What does Antonelli's 'push the ball down' cue mean?",
+          "a": "Against a rise-ball pitcher, look lower in the zone and don't expand up, since expanding up leads to chasing.",
+          "src": "S17"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Debate: Should you swing down on a rise ball?",
+          "a": "Coaches disagree. Building Rome lists a hands-high slightly-down swing or a top-hand-over 'tomahawk'. Sportmentary says level or slightly down. Antonelli calls swinging down a misconception: go a little flatter and aim a ball-width or two above the ball.",
+          "src": "S15, S16, S17"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Debate: Does a rise ball actually rise?",
+          "a": "Antonelli: not in the zone; it drops less. Building Rome: a well-spun rise at 60+ mph lifts a few inches. Sportmentary and Fastpitch Flex: debated, and many youth 'rise balls' don't.",
+          "src": "S17, S15, S16, S20"
+        }
+      ]
+    },
+    {
+      "id": "m7",
+      "title": "7. Hitting the drop ball",
+      "covers": [
+        "Recognizing a true drop",
+        "Mental floor and box position",
+        "Swing plane against the drop"
+      ],
+      "src": [
+        "S18",
+        "S19",
+        "S20",
+        "S23"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: A drop ball's spin is A) backspin, 6 to 12  B) topspin, 12 to 6  C) sideways",
+          "a": "B. Topspin makes it fall.",
+          "src": "S23, S18"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: A drop starts at the knees. Swing?",
+          "a": "Usually take it; it will likely finish in the dirt. Drops that start thigh- or belt-high are better to hit.",
+          "src": "S18"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Is every low pitch a drop ball?",
+          "a": "No. A low fastball can just stay low; a true drop visibly changes planes.",
+          "src": "S20"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Why do some hitters move up in the box against a drop pitcher, and what's the cost?",
+          "a": "To hit it before it fully breaks. The cost is less reaction time against the fastball.",
+          "src": "S18"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: How do you get to a low pitch?",
+          "a": "Bend the knees to lower the body and eyes; don't drop the back shoulder or hands.",
+          "src": "S18"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Should you chop down on a drop ball?",
+          "a": "No. Chopping adds to its downward path and makes the ground ball the pitcher wants. Match the plane, swing slightly up through contact, aim at the middle or a bit below.",
+          "src": "S18"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Why do pitching coaches call the drop 'low risk'?",
+          "a": "If it doesn't drop it's still a low fastball, and low pitches are generally harder to hit hard.",
+          "src": "S19"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What does a dynamic drop look like vs a 'gravity drop'?",
+          "a": "Dynamic: about fastball speed, comes in flat around thigh-high, then dives a few feet from the plate. Gravity drop: thrown too slowly and just falls.",
+          "src": "S19"
+        }
+      ]
+    },
+    {
+      "id": "m8",
+      "title": "8. Off-speed and lateral pitches: changeup, curve, screw",
+      "covers": [
+        "Reading the changeup",
+        "Curve vs screw direction",
+        "How pitchers use them on you"
+      ],
+      "src": [
+        "S2",
+        "S21",
+        "S22",
+        "S20"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: To spot a changeup, look for A) a slower arm  B) spin and flight after release  C) the catcher's glove",
+          "a": "B. Elite pitchers throw it with the same arm speed as the fastball.",
+          "src": "S2"
+        },
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: From a right-handed pitcher, a curveball moves A) toward a right-handed hitter  B) away from a right-handed hitter",
+          "a": "B, toward the pitcher's glove side. The screwball moves the other way, in on a right-handed hitter.",
+          "src": "S22, S20"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Name two high-probability changeup situations from JZ Sports.",
+          "a": "Any of: hitter's counts (get-me-over), pitcher's counts (put-away), right after a hard fastball, runner on 2nd with fewer than 2 outs.",
+          "src": "S2"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What body signs show you were fooled by a change?",
+          "a": "Head lurching forward, front foot slamming down before recognition, weight leaking forward early.",
+          "src": "S2"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Scenario: 0-2, the pitch starts on the outer third then breaks off the plate. What was the pitcher's plan?",
+          "a": "A curve that looks like a strike when you decide, then breaks to a ball. If you lay off, she may come back with a flat pitch on the outside corner.",
+          "src": "S21"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What is a backdoor curve?",
+          "a": "A curve that starts inside on a right-handed hitter and breaks back over the plate. The hitter backs off and it's a strike.",
+          "src": "S21, S22"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Why does a righty's screwball give lefty slappers trouble?",
+          "a": "It breaks away from them. Placed to break at the front of the box, it looks slappable, and slappers who swing down can get under it.",
+          "src": "S21"
+        }
+      ]
+    },
+    {
+      "id": "m9",
+      "title": "9. Pitch recognition, timing and scouting the pitcher",
+      "covers": [
+        "Spin and delivery tells",
+        "How little time a fastpitch hitter has",
+        "On-deck routine and in-game scouting"
+      ],
+      "src": [
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "S7"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Multiple choice: Rise ball spin is A) 12 to 6 topspin  B) 6 to 12 backspin  C) little or none",
+          "a": "B.",
+          "src": "S23"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: What delivery tell can signal a curveball?",
+          "a": "The pitcher steps across her body with the front foot and snaps the ball sideways.",
+          "src": "S23"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Name four jobs in the on-deck circle.",
+          "a": "Time the pitcher with stride and swing, study pitches and what she throws in each count, watch the defense, signal a runner coming home to slide or stay up.",
+          "src": "S25"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Push change vs flip change, what does the spin look like?",
+          "a": "Push change: little to no spin. Flip change: backward rotation.",
+          "src": "S23"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: A 60 mph pitch from 43 feet gives about the same reaction time as what MLB speed?",
+          "a": "About 84 mph by Dugout Edge's distance-ratio calculator. Applied Vision, using a 37-foot release, compares 70 mph softball (about 300 ms) to a 90 mph MLB pitch (about 400 ms). The methods differ.",
+          "src": "S26, S23"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Signs a pitcher is tiring late, and the approach?",
+          "a": "Velocity dropping, missing up, leaning on off-speed. Sit fastball and be aggressive on hittable pitches.",
+          "src": "S24"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: How much should you trust where the catcher sets up?",
+          "a": "It's information, but many pitchers miss their spots, so don't over-rely on it.",
+          "src": "S24"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What should you swing on deck, and what's the NFHS limit?",
+          "a": "Game-speed swings with your game bat; avoid heavy weighted bats or donuts that throw off timing. NFHS allows no more than two bats on deck.",
+          "src": "S25, S7"
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "10. Bunting, squeezes and slapping",
+      "covers": [
+        "Sacrifice bunt technique and placement",
+        "Suicide vs safety squeeze",
+        "Slap types and the batter's-box rule"
+      ],
+      "src": [
+        "S6",
+        "S5",
+        "S8",
+        "S7"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Short answer: Where does the bat start on a sacrifice bunt?",
+          "a": "At the top of the strike zone, barrel slightly above the handle, out in front. A pitch above the bat is a take.",
+          "src": "S6"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: How do you bunt a low pitch?",
+          "a": "Bend the knees; don't drop the barrel, which pops it up.",
+          "src": "S6"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: What separates slapping from bunting?",
+          "a": "A bunt holds the bat still to deaden the ball; a slap is a short swing while moving through the box.",
+          "src": "S8"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Multiple choice: Runner on 1st, sacrifice. Bunt toward A) the pitcher  B) the first-base side  C) the catcher",
+          "a": "B. With a runner on 2nd, bunt toward third instead.",
+          "src": "S6"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Does a successful sacrifice count as an official at-bat?",
+          "a": "No, so it doesn't lower your average.",
+          "src": "S6"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Suicide vs safety squeeze?",
+          "a": "Suicide: runner breaks on release and the batter must bunt any pitch on the ground. Safety: runner goes only once the bunt is down and away from the pitcher.",
+          "src": "S5"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Name the three slap types All About Fastpitch lists.",
+          "a": "Soft slap, power slap, drag slap. Most slappers are lefties because they start closer to first.",
+          "src": "S8"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Rule (NFHS): You make contact with one foot completely outside the batter's box. Result?",
+          "a": "The batter is out.",
+          "src": "S7"
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "11. Slumps and the mental game",
+      "covers": [
+        "Process goals smaller than a hit",
+        "Two scoreboards and a review window",
+        "What a slump really is"
+      ],
+      "src": [
+        "S27",
+        "S28"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "Short answer: Hallie Wilson's at-bat goals in a slump, in order?",
+          "a": "Swing only at strikes, then timing, then solid contact. Never a stat goal.",
+          "src": "S28"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: Name Brian Cain's five steps of a quality at-bat.",
+          "a": "Breathe before the box, see the ball early, commit to the plan, swing at a pitch in the chosen zone, run hard and move on.",
+          "src": "S27"
+        },
+        {
+          "lvl": "Int",
+          "q": "Short answer: What is a confidence resume?",
+          "a": "A list of past performances, hard practices and adversity overcome, used to correct the slump's incomplete story.",
+          "src": "S27"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Why can a hard lineout be a win?",
+          "a": "It passes the process scoreboard even though the outcome scoreboard says out. Use both scoreboards.",
+          "src": "S27"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: What three layers can a slump have?",
+          "a": "Technical, tactical and mental-performance. Don't assume every slump is mental.",
+          "src": "S27"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: How often should you judge a new approach?",
+          "a": "On a set review window, such as the next 20 at-bats, not after every swing.",
+          "src": "S27"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Short answer: Should you overhaul your mechanics mid-slump?",
+          "a": "Wilson says the urge to fix mechanics is natural, but hitting is a numbers game; control the controllables. Cain: adjust one highest-leverage behavior at a time.",
+          "src": "S28, S27"
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "12. Myths and debates",
+      "covers": [
+        "Old cues that elite swings don't match",
+        "Common misreads about pitches",
+        "Where to say 'coaches disagree'"
+      ],
+      "src": [
+        "S29",
+        "S30",
+        "S14",
+        "S2",
+        "S12",
+        "S20",
+        "S23"
+      ],
+      "qs": [
+        {
+          "lvl": "Int",
+          "q": "True or false: 'Squish the bug' with the back foot is how elite hitters swing.",
+          "a": "False. Weight moves forward behind the front leg; the back heel comes up as a result of rotation.",
+          "src": "S29"
+        },
+        {
+          "lvl": "Int",
+          "q": "True or false: Look for a slower arm to spot the changeup.",
+          "a": "False for good pitchers. They keep fastball arm speed; read spin and flight.",
+          "src": "S2"
+        },
+        {
+          "lvl": "Int",
+          "q": "True or false: Step toward the outside pitch.",
+          "a": "False. Stride to the same spot every time.",
+          "src": "S12"
+        },
+        {
+          "lvl": "Int",
+          "q": "True or false: Any low pitch is a drop ball.",
+          "a": "False. A true drop changes planes.",
+          "src": "S20"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Debate: Keep your weight back until contact?",
+          "a": "Disputed. Ken Krause says stop teaching it and that Mike Candrea changed his teaching. RIP-IT's inside-pitch tips still say keep weight on the back side until contact.",
+          "src": "S30, S14"
+        },
+        {
+          "lvl": "Adv",
+          "q": "Debate: Do softball pitchers throw lots of fastballs?",
+          "a": "Applied Vision says high-level pitchers rarely throw straight fastballs and mostly use movement pitches. That's their view; they give no pitch data.",
+          "src": "S23"
+        }
+      ]
+    }
+  ],
+  "debates": [
+    {
+      "title": "Swing path on the rise ball",
+      "detail": "Swing slightly down or tomahawk (Building Rome), level or slightly down (Sportmentary), or flatter with the barrel still slightly up (Antonelli).",
+      "meta": "S15, S16, S17"
+    },
+    {
+      "title": "Does the rise ball rise?",
+      "detail": "Antonelli says no in the zone; Building Rome says a well-spun rise at 60+ mph lifts a few inches; others call it debated.",
+      "meta": "S15, S16, S17, S20"
+    },
+    {
+      "title": "Two-strike choke-up and zone expansion",
+      "detail": "Dugout Edge and Marietta teach them; Seams Up reports many modern coaches question both.",
+      "meta": "S9, S10, S11"
+    },
+    {
+      "title": "Pitch to expect in 2-0 and 3-1",
+      "detail": "The general count guide expects a fastball; JZ Sports calls these prime get-me-over changeup counts.",
+      "meta": "S1, S2"
+    },
+    {
+      "title": "Weight back",
+      "detail": "ONE Softball and Ken Krause say weight moves forward; RIP-IT still teaches weight back until contact.",
+      "meta": "S29, S30, S14"
+    },
+    {
+      "title": "3-0 green light",
+      "detail": "Take is the default, but some coaches green-light most hitters.",
+      "meta": "S1"
+    }
+  ],
+  "gaps": [
+    {
+      "title": "Building Rome's 70% figure",
+      "detail": "'At least seventy percent of well-spun rise balls arrive above the zone' is the author's claim, with no study cited.",
+      "meta": "S15"
+    },
+    {
+      "title": "Reaction-time numbers",
+      "detail": "Dugout Edge uses the full 43 feet; Applied Vision uses a 37-foot release. Applied Vision's '10% less time' doesn't match its own 300 vs 400 ms.",
+      "meta": "S26, S23"
+    },
+    {
+      "title": "Seams Up page",
+      "detail": "It wouldn't load on a direct fetch, so its text was read from the search index copy.",
+      "meta": "S11"
+    },
+    {
+      "title": "Baseball-general guides",
+      "detail": "Dugout Edge's count, two-strike and reading-pitchers pages cover baseball and softball together. The pitch patterns there (sliders, first-pitch strike rates) aren't softball-specific.",
+      "meta": "S1, S9, S24"
+    },
+    {
+      "title": "Rules vary by code",
+      "detail": "Rule answers use the NFHS 2020-21 summary. NCAA, USA Softball and travel rules can differ, so check the current book for your events.",
+      "meta": "S7"
+    },
+    {
+      "title": "Decision point",
+      "detail": "Krause says the hitter decides about halfway between the rubber and the plate. That's his observation, so it's left out of the quizzes.",
+      "meta": "S21"
+    },
+    {
+      "title": "Not sourced to a fetched page",
+      "detail": "There's no question on reading the slap defense, slap-and-bunt wheel plays, or an outfielder-specific approach. No solid page was found.",
+      "meta": ""
+    }
+  ],
+  "gapsCallout": {
+    "lead": "Read these before quizzing",
+    "text": "Some sources are general baseball-and-softball guides, and a few claims are an author's opinion with no data behind them."
+  }
+}

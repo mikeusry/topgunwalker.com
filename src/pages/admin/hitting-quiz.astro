@@ -1,0 +1,184 @@
+---
+// Coach view of the Hitting IQ quizzes (/hitting-quiz/). Same gate as the
+// rest of /admin/*: the page is a static shell, and every grade comes from
+// /api/hitting-quiz-grades, which 401s without the ADMIN_USER/ADMIN_PASS
+// headers. Players are identified by first name + last initial only.
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Hitting IQ Grades | Top Gun National Walker" noindex={true}>
+  <div class="min-h-screen bg-gray-100">
+    <header class="bg-stars-navy text-white shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between flex-wrap gap-3">
+        <div class="flex items-center gap-4">
+          <img src="/star-white.png" alt="Top Gun National Walker" class="h-8 w-8" />
+          <div>
+            <h1 class="text-xl font-bold">Hitting IQ Grades</h1>
+            <p class="text-sm text-white/70">Quiz scores by player and module</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <a href="/admin/camps/" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition-colors">Camps</a>
+          <a href="/admin/hitting-quiz/" class="px-4 py-2 bg-white/20 rounded-lg text-sm font-medium">Hitting IQ</a>
+          <a href="/admin/dashboard/" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition-colors">Profile Views</a>
+          <a href="/admin/help/" class="px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm transition-colors">Help</a>
+          <button id="logout-btn" class="px-4 py-2 bg-stars-red hover:bg-red-700 rounded-lg text-sm transition-colors">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div id="summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+      <div id="loading" class="text-center text-gray-500 py-16">Loading…</div>
+      <div id="error" class="hidden text-center text-red-600 py-16"></div>
+
+      <section id="grid-wrap" class="hidden bg-white rounded-xl shadow overflow-x-auto mb-8">
+        <table class="min-w-full text-sm">
+          <thead id="grid-head" class="bg-gray-50 text-gray-600"></thead>
+          <tbody id="grid-body" class="divide-y divide-gray-100"></tbody>
+        </table>
+        <p class="px-4 py-3 text-xs text-gray-500">Cell = best score, with attempts below. Green = passed. Click a player for latest scores and missed questions.</p>
+      </section>
+
+      <section id="detail" class="hidden bg-white rounded-xl shadow p-5 mb-8"></section>
+
+      <section id="recent-wrap" class="hidden bg-white rounded-xl shadow p-5">
+        <h2 class="text-lg font-bold text-stars-navy mb-3">Recent attempts</h2>
+        <ul id="recent" class="divide-y divide-gray-100 text-sm"></ul>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { MODULE_BY_ID } from '../../lib/hitting-quiz';
+
+  type Sum = { score: number; total: number; pct: number; passed: boolean; at: string };
+  type Ans = { i: number; kind: string; choice: string[]; text: string; correct: boolean };
+  type ModG = { attempts: number; best: Sum; latest: Sum; misses: Record<string, number>; latestAnswers: Ans[] };
+  type Player = { key: string; name: string; attempts: number; lastActive: string; modules: Record<string, ModG> };
+  type Data = { passPct: number; modules: { id: string; title: string; total: number }[]; players: Player[]; recent: (Sum & { name: string; key: string; moduleId: string })[]; truncated: boolean };
+
+  if (sessionStorage.getItem('snw_admin_auth') !== 'true') {
+    window.location.href = '/admin/';
+  } else {
+    const $ = (id: string) => document.getElementById(id)!;
+    const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+    const when = (iso: string) => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    const tone = (pct: number, passPct: number) => (pct >= passPct ? 'bg-green-100 text-green-900' : pct >= 60 ? 'bg-yellow-100 text-yellow-900' : 'bg-red-100 text-red-900');
+
+    $('logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('snw_admin_auth');
+      window.location.href = '/admin/';
+    });
+
+    const showPlayer = (d: Data, key: string) => {
+      const p = d.players.find((x) => x.key === key);
+      if (!p) return;
+      const el = $('detail');
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div><h2 class="text-xl font-bold text-stars-navy">${esc(p.name)}</h2>
+          <p class="text-sm text-gray-500">${p.attempts} attempts &middot; last active ${esc(when(p.lastActive))}</p></div>
+          <button type="button" class="text-sm text-gray-500 underline" data-close>Close</button>
+        </div>
+        <div class="space-y-4">
+        ${d.modules.filter((m) => p.modules[m.id]).map((m) => {
+          const g = p.modules[m.id];
+          const mod = MODULE_BY_ID[m.id];
+          const latestMiss = new Map(g.latestAnswers.filter((a) => !a.correct).map((a) => [a.i, a]));
+          const misses = Object.entries(g.misses).map(([i, n]) => [Number(i), n] as [number, number]).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+          return `<div class="border border-gray-200 rounded-lg p-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-semibold text-stars-navy mr-auto">${esc(m.title)}</h3>
+              <span class="text-xs px-2 py-1 rounded-full ${tone(g.latest.pct, d.passPct)}">Latest ${g.latest.score}/${g.latest.total} (${g.latest.pct}%)</span>
+              <span class="text-xs px-2 py-1 rounded-full ${tone(g.best.pct, d.passPct)}">Best ${g.best.score}/${g.best.total} (${g.best.pct}%)</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-gray-100 text-gray-700">${g.attempts} attempt${g.attempts === 1 ? '' : 's'}</span>
+            </div>
+            <p class="text-xs text-gray-500 mt-1">Latest ${esc(when(g.latest.at))}${g.best.passed ? ' &middot; badge earned' : ''}</p>
+            ${misses.length ? `<p class="mt-3 text-xs font-semibold uppercase tracking-wide text-gray-500">Missed questions (times missed, all attempts)</p>
+              <ul class="mt-1 space-y-2">${misses.map(([i, n]) => {
+                const q = mod?.qs[i];
+                const la = latestMiss.get(i);
+                const said = la ? (la.kind === 'open' ? (la.text ? `wrote: “${esc(la.text)}” (self-marked missed)` : 'self-marked missed, no written answer') : `picked ${esc(la.choice.join(', ') || 'nothing')}, answer ${esc(q?.correct.join(' and ') || '')}`) : 'got it right on the latest attempt';
+                return `<li class="text-sm"><span class="inline-block min-w-8 text-center text-xs font-bold rounded bg-red-50 text-red-800 px-1.5 mr-1">${n}x</span>
+                  <span class="text-gray-800">Q${i + 1}. ${esc(q ? q.q : 'question ' + (i + 1))}</span>
+                  <span class="block text-xs text-gray-500 ml-10">Latest: ${said}</span></li>`;
+              }).join('')}</ul>` : '<p class="mt-3 text-sm text-green-800">No misses.</p>'}
+          </div>`;
+        }).join('')}
+        </div>`;
+      el.querySelector('[data-close]')?.addEventListener('click', () => el.classList.add('hidden'));
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    fetch('/api/hitting-quiz-grades', {
+      headers: {
+        'x-admin-user': sessionStorage.getItem('snw_admin_user') || '',
+        'x-admin-pass': sessionStorage.getItem('snw_admin_pass') || '',
+      },
+    })
+      .then((r) => {
+        if (r.status === 401) {
+          sessionStorage.removeItem('snw_admin_auth');
+          window.location.href = '/admin/';
+          throw new Error('Session expired. Please sign in again.');
+        }
+        if (!r.ok) throw new Error('Could not load grades.');
+        return r.json() as Promise<Data>;
+      })
+      .then((d) => {
+        $('loading').classList.add('hidden');
+        const badges = d.players.reduce((n, p) => n + Object.values(p.modules).filter((m) => m.best.passed).length, 0);
+        const attempts = d.players.reduce((n, p) => n + p.attempts, 0);
+        $('summary').innerHTML = [
+          ['Players', d.players.length], ['Attempts', attempts], ['Badges earned', badges], ['Pass mark', d.passPct + '%'],
+        ].map(([k, v]) => `<div class="bg-white rounded-xl shadow p-4"><p class="text-xs uppercase tracking-wide text-gray-500">${k}</p><p class="text-2xl font-bold text-stars-navy">${v}</p></div>`).join('');
+
+        if (!d.players.length) {
+          $('error').classList.remove('hidden');
+          $('error').classList.replace('text-red-600', 'text-gray-500');
+          $('error').textContent = 'No quiz attempts yet.';
+          return;
+        }
+        $('grid-head').innerHTML = `<tr><th class="text-left px-4 py-3 sticky left-0 bg-gray-50">Player</th>${d.modules.map((m) => `<th class="px-2 py-3 text-center" title="${esc(m.title)}">M${m.id.slice(1)}</th>`).join('')}<th class="px-3 py-3 text-center">Badges</th></tr>`;
+        $('grid-body').innerHTML = d.players.map((p) => {
+          const passed = Object.values(p.modules).filter((m) => m.best.passed).length;
+          return `<tr class="hover:bg-gray-50 cursor-pointer" data-player="${esc(p.key)}">
+            <td class="px-4 py-2 font-semibold text-stars-navy sticky left-0 bg-white whitespace-nowrap">${esc(p.name)}</td>
+            ${d.modules.map((m) => {
+              const g = p.modules[m.id];
+              return g ? `<td class="px-1 py-1 text-center"><span class="inline-block min-w-12 rounded px-1.5 py-1 ${tone(g.best.pct, d.passPct)}"><span class="block font-bold">${g.best.pct}%</span><span class="block text-[10px]">${g.attempts}x</span></span></td>`
+                : '<td class="px-1 py-1 text-center text-gray-300">&ndash;</td>';
+            }).join('')}
+            <td class="px-3 py-2 text-center font-semibold">${passed}/${d.modules.length}</td></tr>`;
+        }).join('');
+        $('grid-wrap').classList.remove('hidden');
+        $('grid-body').addEventListener('click', (e) => {
+          const row = (e.target as HTMLElement).closest<HTMLElement>('[data-player]');
+          if (row) showPlayer(d, row.dataset.player!);
+        });
+
+        $('recent').innerHTML = d.recent.map((r) => `<li class="py-2 flex flex-wrap items-center gap-2">
+          <button type="button" class="font-semibold text-stars-navy underline-offset-2 hover:underline" data-player="${esc(r.key)}">${esc(r.name)}</button>
+          <span class="text-gray-600">${esc(d.modules.find((m) => m.id === r.moduleId)?.title || r.moduleId)}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full ${tone(r.pct, d.passPct)}">${r.score}/${r.total} (${r.pct}%)</span>
+          <span class="ml-auto text-xs text-gray-500">${esc(when(r.at))}</span></li>`).join('');
+        $('recent-wrap').classList.remove('hidden');
+        $('recent').addEventListener('click', (e) => {
+          const b = (e.target as HTMLElement).closest<HTMLElement>('[data-player]');
+          if (b) showPlayer(d, b.dataset.player!);
+        });
+        if (d.truncated) {
+          $('error').classList.remove('hidden');
+          $('error').textContent = 'Showing the first 10,000 attempts only.';
+        }
+      })
+      .catch((err) => {
+        $('loading').classList.add('hidden');
+        $('error').classList.remove('hidden');
+        $('error').textContent = err.message || 'Could not load grades.';
+      });
+  }
+</script>

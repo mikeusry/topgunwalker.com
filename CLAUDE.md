@@ -76,6 +76,16 @@ Per-player OG images (1200x630) generated at build time via satori:
 - Filters out: localhost referrers, Sharpsburg (owner's city)
 - Highlights: `.edu` referrers (green), college towns (purple)
 
+### Hitting IQ quizzes — `/hitting-quiz/` (NOT LIVE: noindex + unlinked)
+
+- **Keep it noindex and unlinked** (no nav, footer, sitemap, or page links) until Mike says go live. Only the admin nav links to the coach view.
+- Copy: `src/data/hitting-quiz.json` (12 modules, 92 Q&As, 30 sources, coaches-disagree + gaps notes). Mike signs off on copy; generic "you", never a player's name.
+- `src/lib/hitting-quiz.ts` parses it: multiple choice (16) and true/false (4) grade automatically, the 72 open ones are self-marked Got it / Missed it. `PASS_PCT = 80` sets the badge pass mark. The page, the API and the coach view all grade with this file.
+- Name gate: first name + last initial only. No email or other PII.
+- Memory is browser `localStorage` key `tgw_hitting_quiz_v1` (name, best/last per module, attempts, quiz days for the streak, retry queue). Clearing the browser resets the dashboard, not the coach view.
+- `POST /api/hitting-quiz-attempt` (public) re-grades MC/TF on the server, then writes Supabase `hitting_quiz_attempts` (schema `docs/hitting-quiz-schema.sql`, RLS on, service key only).
+- Coaches: `/admin/hitting-quiz/` → `GET /api/hitting-quiz-grades`, which uses the same `ADMIN_USER`/`ADMIN_PASS` header check as `/api/camp-list` and 401s without it.
+
 ### Cloudinary
 
 - Cloud name: `southland-organics`
